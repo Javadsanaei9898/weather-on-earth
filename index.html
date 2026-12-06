@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111d" />
+    <title>هوا روی زمین</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
+    <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <section id="globe" aria-label="کرهٔ زمین"></section>
+      <div id="city-weather-layer" aria-label="آب‌وهوای شهرها"></div>
+      <header class="topbar">
+        <div class="brand"><span class="brand-icon">◉</span><div><strong>هوا روی زمین</strong><small>آب‌وهوا را روی نقشه پیدا کن</small></div></div>
+        <div class="hint"><span class="live-dot"></span> پایتخت‌های قابل‌مشاهده با آب‌وهوای زنده</div>
+      </header>
+      <aside class="weather-card" aria-live="polite">
+        <div class="card-head"><div><span class="eyebrow">وضعیت فعلی</span><h1 id="place">در حال دریافت موقعیت…</h1></div><button id="locate" class="icon-button" title="رفتن به موقعیت من" aria-label="رفتن به موقعیت من">⌖</button></div>
+        <div class="current-weather"><div id="weather-icon" class="weather-icon">☁</div><div><div class="temperature"><span id="temperature">—</span><sup>°C</sup></div><div id="condition" class="condition">در حال بارگذاری</div></div></div>
+        <div class="weather-grid">
+          <div class="metric"><span class="metric-icon">◌</span><div><small>رطوبت نسبی</small><strong id="humidity">—</strong></div></div>
+          <div class="metric"><span class="metric-icon">◉</span><div><small>دمای محسوس</small><strong id="feels">—</strong></div></div>
+          <div class="metric"><span class="metric-icon">☂</span><div><small>بارش</small><strong id="precipitation">—</strong></div></div>
+          <div class="metric"><span class="metric-icon">➤</span><div><small>باد</small><strong id="wind">—</strong></div></div>
+        </div>
+        <button id="hourly-toggle" class="hourly-toggle" aria-expanded="false"><span>پیش‌بینی ساعتی</span><span id="toggle-icon">＋</span></button>
+        <div id="hourly" class="hourly" hidden></div>
+        <footer><span>هوا: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · پایتخت‌ها: <a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/898590-country-api-queries" target="_blank" rel="noreferrer">بانک جهانی</a> · نقشه: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a></span><span id="updated"></span></footer>
+      </aside>
+      <div class="map-controls"><button id="zoom-in" title="بزرگ‌نمایی">＋</button><button id="zoom-out" title="کوچک‌نمایی">−</button><button id="reset-view" title="رفتن به نمای برلین">◎</button><button id="toggle-mode" title="رفتن به نمای تخت" aria-label="رفتن به نمای تخت">▱</button></div>
+      <div class="center-marker" aria-hidden="true"><span></span></div>
+    </main>
+  </body>
+</html>
