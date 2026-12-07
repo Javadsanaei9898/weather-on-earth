@@ -344,9 +344,17 @@ clickHandler.setInputAction((event) => {
 $('hourly-toggle').addEventListener('click', () => {
   const panel = $('hourly');
   panel.hidden = !panel.hidden;
+  document.querySelector('.weather-card').classList.toggle('has-hourly', !panel.hidden);
   $('hourly-toggle').setAttribute('aria-expanded', String(!panel.hidden));
   $('toggle-icon').textContent = panel.hidden ? '＋' : '−';
   if (!panel.hidden) renderHourly();
+});
+$('mobile-details-toggle').addEventListener('click', () => {
+  const card = document.querySelector('.weather-card');
+  const expanded = card.classList.toggle('mobile-expanded');
+  $('mobile-details-toggle').setAttribute('aria-expanded', String(expanded));
+  $('mobile-details-toggle').textContent = expanded ? 'بستن جزئیات' : 'جزئیات';
+  scheduleCityPinPositions();
 });
 $('zoom-in').addEventListener('click', () => viewer.camera.zoomIn(viewer.camera.positionCartographic.height * 0.35));
 $('zoom-out').addEventListener('click', () => viewer.camera.zoomOut(viewer.camera.positionCartographic.height * 0.45));
