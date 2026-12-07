@@ -33,3 +33,23 @@
 @keyframes storm-flash{0%,42%,48%,100%{filter:brightness(.85)}45%{filter:brightness(1.9) drop-shadow(0 0 8px #fff)}}
 @media(prefers-reduced-motion:reduce){.city-weather-chip,.city-weather-chip::before,.city-pin-icon{animation:none!important;transition:none!important}}
 @media(max-width:700px){.city-weather-chip{min-width:150px;padding:6px 8px;gap:7px;border-radius:12px}.city-pin-icon{width:29px;height:29px;font-size:18px}.city-pin-copy strong{font-size:11px}.city-pin-copy small{font-size:9px}.city-pin-metrics b{font-size:15px}.city-pin-metrics i{font-size:8px}}
+.hourly[hidden]{display:none}
+.card-actions{display:flex;align-items:center;gap:8px}.mobile-details-toggle{display:none}
+@media(max-width:700px){
+  .app{min-height:100dvh;height:100dvh}
+  .weather-card{bottom:10px;right:10px;left:10px;padding:12px 14px;border-radius:16px;max-height:46dvh;overflow:auto;overscroll-behavior:contain}
+  .card-head h1{font-size:16px;max-width:62vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eyebrow{font-size:10px}
+  .mobile-details-toggle{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 10px;border:1px solid #ffffff20;background:#ffffff0b;color:#b9e8ff;border-radius:10px;font:inherit;font-size:11px;cursor:pointer}
+  .weather-card:not(.mobile-expanded) .weather-grid,.weather-card:not(.mobile-expanded) footer{display:none}
+  .current-weather{padding:8px 0;border-bottom:0;gap:11px}
+  .weather-icon{font-size:34px}.temperature{font-size:36px}.temperature sup{font-size:15px}.condition{margin-top:3px;font-size:11px}
+  .weather-grid{padding:8px 0;gap:9px}.metric-icon{width:29px;height:29px}
+  .hourly-toggle{height:36px;font-size:11px}
+  .hourly{padding:8px 0 0}.hour-item{min-width:52px;padding:6px 4px}
+  .weather-card footer{margin-top:8px;font-size:9px}
+  .map-controls{left:10px;bottom:218px;gap:6px}.map-controls button{width:36px;height:36px}
+  .weather-card:not(.mobile-expanded) ~ .map-controls{bottom:190px}
+  .weather-card.mobile-expanded.has-hourly{max-height:58dvh}
+  .weather-card.mobile-expanded ~ .map-controls{bottom:calc(58dvh + 18px)}
+}
