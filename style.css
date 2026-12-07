@@ -53,3 +53,4 @@
   .weather-card.mobile-expanded.has-hourly{max-height:58dvh}
   .weather-card.mobile-expanded ~ .map-controls{bottom:calc(58dvh + 18px)}
 }
+@media(pointer:coarse){#globe canvas{touch-action:none}}
