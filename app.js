@@ -42,6 +42,18 @@ viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString('#132a3b');
 viewer.scene.globe.showGroundAtmosphere = true;
 viewer.scene.screenSpaceCameraController.minimumZoomDistance = 250;
 viewer.scene.screenSpaceCameraController.maximumZoomDistance = 30000000;
+// Touch controls: one finger orbits the globe, two fingers zoom, and gestures
+// do not unexpectedly tilt the camera on phones.
+if (window.matchMedia('(pointer: coarse)').matches) {
+  const cameraControls = viewer.scene.screenSpaceCameraController;
+  cameraControls.rotateEventTypes = Cesium.CameraEventType.LEFT_DRAG;
+  cameraControls.zoomEventTypes = Cesium.CameraEventType.PINCH;
+  cameraControls.enableTilt = false;
+  cameraControls.zoomFactor = 9;
+  cameraControls.maximumMovementRatio = 0.2;
+  cameraControls.inertiaSpin = 0.88;
+  cameraControls.inertiaZoom = 0.65;
+}
 viewer.camera.flyTo({
   destination: Cartesian3.fromDegrees(13.41, 52.52, 18000000),
   orientation: { heading: 0, pitch: -Cesium.Math.PI_OVER_TWO, roll: 0 },
